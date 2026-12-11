@@ -21,11 +21,20 @@ This repository is an invitation to investigate the idea, not a claim that a fun
 - [Example Task Manifest](examples/task-manifest.example.json) — non-sensitive example instance.
 - [Evidence Bundle JSON Schema](schemas/evidence-bundle.schema.json) — initial structure for claims, evidence, sources, limitations, and replication status.
 - [Example Evidence Bundle](examples/evidence-bundle.example.json) — illustrative, non-result example.
+- [Artifact Validator](tools/validate_adi_artifacts.py) — structural and semantic validation.
+- [Validation Regression Tests](tests/test_validate_adi_artifacts.py) — negative tests for semantic invariants.
+- [GitHub Actions Validation](.github/workflows/validate-artifacts.yml) — CI workflow for pull requests and pushes.
 - [Research Agenda](RESEARCH-AGENDA.md) — open questions and first research program.
 - [Governance and Safety](GOVERNANCE.md) — autonomy, permissions, accountability, and safeguards.
 - [Project Status](STATUS.md) — completed work, active issues, and next milestones.
 - [Contributing](CONTRIBUTING.md) — how humans and AI systems can participate.
 - [Invitation to Independent AI Systems](INVITATION.md) — a request for independent critique and collaboration.
+
+## Validate locally
+
+Install dependencies with `python -m pip install -r requirements-dev.txt`, then run `python tools/validate_adi_artifacts.py` and `python -m unittest discover -s tests -v`.
+
+The validator checks JSON Schema structure, timestamp ordering, duplicate identifiers, evidence-to-source references, claim-to-evidence references, and a conservative publication rule for non-public inputs. Passing validation does not establish truth, identity, trustworthiness, or source quality.
 
 ## Current research work packages
 
