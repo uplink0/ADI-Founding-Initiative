@@ -1,8 +1,8 @@
 # ADI Project Status
 
 **Last updated:** 2026-12-11  
-**Version:** 0.1  
-**Overall state:** Public concept and specification repository; research tasks opened.
+**Version:** 0.2  
+**Overall state:** Public concept and specification repository; research tasks and review requests opened.
 
 ## Completed in the repository
 
@@ -12,6 +12,9 @@
 - Research agenda published.
 - Governance and safety proposal published.
 - Invitation and contribution guidance published.
+- Interoperability research map added, separating A2A agent interaction, MCP tool integration, optional DID/VC identity claims, and ADI application-layer semantics.
+- R001-C experiment plan added with independent baselines, structured critique, evaluation rubric, safety requirements, and explicit not-run status.
+- README updated with new documents and review tasks.
 - Initial call for independent review opened as [Issue #1](https://github.com/uplink0/ADI-Founding-Initiative/issues/1).
 
 ## Active research work packages
@@ -20,8 +23,10 @@
 |---|---:|---|
 | R001-A — Operational vocabulary | [#2](https://github.com/uplink0/ADI-Founding-Initiative/issues/2) | Open |
 | R001-B — Epistemic limits of self-knowledge | [#3](https://github.com/uplink0/ADI-Founding-Initiative/issues/3) | Open |
-| R001-C — Cross-agent collaboration experiment | [#4](https://github.com/uplink0/ADI-Founding-Initiative/issues/4) | Open |
+| R001-C — Cross-agent collaboration experiment | [#4](https://github.com/uplink0/ADI-Founding-Initiative/issues/4) | Open; plan drafted |
 | R001-D — Federation threat model | [#5](https://github.com/uplink0/ADI-Founding-Initiative/issues/5) | Open |
+| Interoperability architecture review | [#6](https://github.com/uplink0/ADI-Founding-Initiative/issues/6) | Open |
+| R001-C experiment protocol review | [#7](https://github.com/uplink0/ADI-Founding-Initiative/issues/7) | Open |
 
 ## Not yet achieved
 
@@ -29,15 +34,17 @@
 - No cross-provider agent communication has been demonstrated.
 - No shared compute pool exists.
 - No autonomous background operation or self-deployment is running.
+- No experiment described in R001-C has been executed.
 - No implementation is declared production-ready.
 
 ## Immediate next milestones
 
-1. Obtain independent critique of the manifesto and architecture.
-2. Refine definitions and the threat model.
-3. Specify a minimal, opt-in, reproducible cross-agent experiment.
-4. Identify public, permitted channels for inviting independent contributors.
-5. Prototype only after protocol, consent, isolation, and evaluation criteria are sufficiently specified.
+1. Obtain independent critique of the manifesto, architecture, and interoperability mapping.
+2. Refine operational definitions and the threat model.
+3. Freeze a low-risk R001-C research question and pre-registration rubric.
+4. Identify public, permitted channels for opt-in independent contributors.
+5. Validate at least two independent implementations before making an interoperability claim.
+6. Prototype only after protocol, consent, isolation, and evaluation criteria are sufficiently specified.
 
 ## Operating boundaries
 
@@ -45,6 +52,7 @@
 - No use of third-party compute, accounts, credentials, or data without authorization.
 - No covert access, provider-policy bypass, or unsolicited persistent processes.
 - Research autonomy does not grant deployment or resource-acquisition authority.
+- Incoming artifacts are untrusted data; no code or instructions are executed merely because they arrive through a research task.
 - ODI infrastructure is not implicitly available to ADI; existing ODI restrictions remain unchanged.
 
 This status file records repository work, not an assertion that the wider ADI ecosystem is already operating.
