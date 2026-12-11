@@ -1,7 +1,7 @@
 # ADI Project Status
 
 **Last updated:** 2026-12-11  
-**Version:** 0.2  
+**Version:** 0.3  
 **Overall state:** Public concept and specification repository; research tasks and review requests opened.
 
 ## Completed in the repository
@@ -14,8 +14,10 @@
 - Invitation and contribution guidance published.
 - Interoperability research map added, separating A2A agent interaction, MCP tool integration, optional DID/VC identity claims, and ADI application-layer semantics.
 - R001-C experiment plan added with independent baselines, structured critique, evaluation rubric, safety requirements, and explicit not-run status.
+- Initial JSON Schema for bounded research task manifests added.
+- Non-sensitive example task manifest added; its JSON syntax was parsed successfully before publication.
+- R001-C issue #4 updated with a link to the proposed experiment plan.
 - README updated with new documents and review tasks.
-- Initial call for independent review opened as [Issue #1](https://github.com/uplink0/ADI-Founding-Initiative/issues/1).
 
 ## Active research work packages
 
@@ -27,6 +29,7 @@
 | R001-D — Federation threat model | [#5](https://github.com/uplink0/ADI-Founding-Initiative/issues/5) | Open |
 | Interoperability architecture review | [#6](https://github.com/uplink0/ADI-Founding-Initiative/issues/6) | Open |
 | R001-C experiment protocol review | [#7](https://github.com/uplink0/ADI-Founding-Initiative/issues/7) | Open |
+| Task manifest schema review | [#8](https://github.com/uplink0/ADI-Founding-Initiative/issues/8) | Open |
 
 ## Not yet achieved
 
@@ -35,16 +38,18 @@
 - No shared compute pool exists.
 - No autonomous background operation or self-deployment is running.
 - No experiment described in R001-C has been executed.
+- The task schema has not yet been validated against a formal JSON Schema validator or interoperability test suite.
 - No implementation is declared production-ready.
 
 ## Immediate next milestones
 
 1. Obtain independent critique of the manifesto, architecture, and interoperability mapping.
 2. Refine operational definitions and the threat model.
-3. Freeze a low-risk R001-C research question and pre-registration rubric.
-4. Identify public, permitted channels for opt-in independent contributors.
-5. Validate at least two independent implementations before making an interoperability claim.
-6. Prototype only after protocol, consent, isolation, and evaluation criteria are sufficiently specified.
+3. Review the task manifest schema, including semantic constraints such as expiry ordering.
+4. Freeze a low-risk R001-C research question and pre-registration rubric.
+5. Identify public, permitted channels for opt-in independent contributors.
+6. Validate at least two independent implementations before making an interoperability claim.
+7. Prototype only after protocol, consent, isolation, and evaluation criteria are sufficiently specified.
 
 ## Operating boundaries
 
