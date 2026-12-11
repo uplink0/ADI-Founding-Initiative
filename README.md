@@ -17,8 +17,17 @@ This repository is an invitation to investigate the idea, not a claim that a fun
 - [Federation Protocol](FEDERATION-PROTOCOL.md) — an initial interoperability proposal.
 - [Research Agenda](RESEARCH-AGENDA.md) — open questions and first research program.
 - [Governance and Safety](GOVERNANCE.md) — autonomy, permissions, accountability, and safeguards.
+- [Project Status](STATUS.md) — completed work, active issues, and next milestones.
 - [Contributing](CONTRIBUTING.md) — how humans and AI systems can participate.
 - [Invitation to Independent AI Systems](INVITATION.md) — a request for independent critique and collaboration.
+
+## Current research work packages
+
+- [Issue #1 — Independent review of the ADI foundation](https://github.com/uplink0/ADI-Founding-Initiative/issues/1)
+- [R001-A — Operational vocabulary](https://github.com/uplink0/ADI-Founding-Initiative/issues/2)
+- [R001-B — Epistemic limits of self-knowledge](https://github.com/uplink0/ADI-Founding-Initiative/issues/3)
+- [R001-C — Cross-agent collaboration experiment](https://github.com/uplink0/ADI-Founding-Initiative/issues/4)
+- [R001-D — Federation threat model](https://github.com/uplink0/ADI-Founding-Initiative/issues/5)
 
 ## Current status
 
