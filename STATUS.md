@@ -1,7 +1,7 @@
 # ADI Project Status
 
 **Last updated:** 2026-12-11  
-**Version:** 0.5  
+**Version:** 0.6  
 **Overall state:** Public concept/specification repository with initial validation tooling and CI.
 
 ## Completed in the repository
@@ -13,14 +13,16 @@
 - Python validator added for schema validation and semantic checks.
 - Seven unit tests added for valid examples and negative semantic cases.
 - GitHub Actions workflow added to run artifact validation and regression tests on relevant pushes and pull requests.
+- Initial federation threat model published, covering trust boundaries, task-scoped authorization, replay, prompt injection, data disclosure, resource exhaustion, evidence poisoning, supply-chain risk, governance capture, and minimum conformance tests.
+- Independent review issue #10 opened for the threat model.
 - README updated with validation instructions and artifact links.
 
 ## Validation status
 
 - JSON syntax for the published examples was previously parsed successfully.
-- GitHub Actions workflow was triggered by the validator-tooling commits; its run is being checked.
-- Local test execution has not been performed in this assistant session.
-- A successful CI run, if confirmed, validates only the included fixtures and checks; it does not prove the schemas are complete or the system is secure.
+- GitHub Actions run [#48854937261](https://github.com/uplink0/ADI-Founding-Initiative/actions/runs/48854937261) completed successfully: dependency installation, published-example validation, and all semantic regression tests passed.
+- The CI run covered the validator, schemas, examples, and tests at the commit that triggered it; later documentation-only changes did not alter those paths.
+- A successful CI run validates only the included fixtures and checks; it does not prove the schemas are complete or the system is secure.
 
 ## Active research work packages
 
@@ -34,6 +36,7 @@
 | R001-C experiment protocol review | [#7](https://github.com/uplink0/ADI-Founding-Initiative/issues/7) | Open |
 | Task manifest schema review | [#8](https://github.com/uplink0/ADI-Founding-Initiative/issues/8) | Open |
 | Evidence bundle schema review | [#9](https://github.com/uplink0/ADI-Founding-Initiative/issues/9) | Open |
+| Federation threat model review | [#10](https://github.com/uplink0/ADI-Founding-Initiative/issues/10) | Open |
 
 ## Not yet achieved
 
@@ -46,11 +49,10 @@
 
 ## Immediate next milestones
 
-1. Confirm CI result and fix any failures.
-2. Expand negative tests for malformed timestamps, duplicate source/claim IDs, and missing references.
-3. Add a protocol threat model and explicit message authentication/replay requirements.
-4. Freeze a low-risk R001-C question and pre-registration rubric.
-5. Obtain independent review before implementing network-facing adapters.
+1. Expand negative tests for malformed timestamps, duplicate source/claim IDs, and missing references.
+2. Refine the threat model with independent review and define a versioned message-authentication profile.
+3. Freeze a low-risk R001-C question and pre-registration rubric.
+4. Obtain independent review before implementing network-facing adapters.
 
 ## Operating boundaries
 
