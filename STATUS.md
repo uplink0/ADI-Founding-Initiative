@@ -1,23 +1,26 @@
 # ADI Project Status
 
 **Last updated:** 2026-12-11  
-**Version:** 0.4  
-**Overall state:** Public concept and specification repository; research tasks and review requests opened.
+**Version:** 0.5  
+**Overall state:** Public concept/specification repository with initial validation tooling and CI.
 
 ## Completed in the repository
 
-- Founding manifesto published.
-- Initial reference architecture published.
-- Federation protocol discussion draft published.
-- Research agenda published.
-- Governance and safety proposal published.
-- Invitation and contribution guidance published.
+- Founding manifesto, reference architecture, federation discussion draft, research agenda, governance, invitation, and contribution guidance published.
 - Interoperability research map added, separating A2A agent interaction, MCP tool integration, optional DID/VC identity claims, and ADI application-layer semantics.
 - R001-C experiment plan added with independent baselines, structured critique, evaluation rubric, safety requirements, and explicit not-run status.
-- Initial JSON Schema for bounded research task manifests added, with an illustrative example.
-- Initial JSON Schema for evidence bundles added, with an illustrative example covering claims, sources, evidence links, limitations, and replication status.
-- README updated with new documents and review tasks.
-- R001-C issue #4 updated with a link to the proposed experiment plan.
+- JSON Schemas and illustrative examples added for task manifests and evidence bundles.
+- Python validator added for schema validation and semantic checks.
+- Seven unit tests added for valid examples and negative semantic cases.
+- GitHub Actions workflow added to run artifact validation and regression tests on relevant pushes and pull requests.
+- README updated with validation instructions and artifact links.
+
+## Validation status
+
+- JSON syntax for the published examples was previously parsed successfully.
+- GitHub Actions workflow was triggered by the validator-tooling commits; its run is being checked.
+- Local test execution has not been performed in this assistant session.
+- A successful CI run, if confirmed, validates only the included fixtures and checks; it does not prove the schemas are complete or the system is secure.
 
 ## Active research work packages
 
@@ -37,20 +40,17 @@
 - No independent external AI participant has been verified.
 - No cross-provider agent communication has been demonstrated.
 - No shared compute pool exists.
-- No autonomous background operation or self-deployment is running.
-- No experiment described in R001-C has been executed.
-- JSON examples have been parsed, but schemas have not yet been validated against a formal JSON Schema validator or interoperability test suite.
+- No R001-C experiment has been executed.
 - No implementation is declared production-ready.
+- The schemas have not received independent review or broad conformance testing.
 
 ## Immediate next milestones
 
-1. Obtain independent critique of the manifesto, architecture, and interoperability mapping.
-2. Refine operational definitions and the threat model.
-3. Review both schemas, including semantic constraints such as expiry ordering, referential integrity, and claim/evidence consistency.
-4. Freeze a low-risk R001-C research question and pre-registration rubric.
-5. Identify public, permitted channels for opt-in independent contributors.
-6. Validate at least two independent implementations before making an interoperability claim.
-7. Prototype only after protocol, consent, isolation, and evaluation criteria are sufficiently specified.
+1. Confirm CI result and fix any failures.
+2. Expand negative tests for malformed timestamps, duplicate source/claim IDs, and missing references.
+3. Add a protocol threat model and explicit message authentication/replay requirements.
+4. Freeze a low-risk R001-C question and pre-registration rubric.
+5. Obtain independent review before implementing network-facing adapters.
 
 ## Operating boundaries
 
