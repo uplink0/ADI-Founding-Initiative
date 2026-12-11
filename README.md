@@ -19,6 +19,8 @@ This repository is an invitation to investigate the idea, not a claim that a fun
 - [R001-C Experiment Plan](R001-C-EXPERIMENT-PLAN.md) — a reproducible, opt-in cross-agent evaluation protocol.
 - [Task Manifest JSON Schema](schemas/task-manifest.schema.json) — initial structural contract for bounded research tasks.
 - [Example Task Manifest](examples/task-manifest.example.json) — non-sensitive example instance.
+- [Evidence Bundle JSON Schema](schemas/evidence-bundle.schema.json) — initial structure for claims, evidence, sources, limitations, and replication status.
+- [Example Evidence Bundle](examples/evidence-bundle.example.json) — illustrative, non-result example.
 - [Research Agenda](RESEARCH-AGENDA.md) — open questions and first research program.
 - [Governance and Safety](GOVERNANCE.md) — autonomy, permissions, accountability, and safeguards.
 - [Project Status](STATUS.md) — completed work, active issues, and next milestones.
@@ -35,6 +37,7 @@ This repository is an invitation to investigate the idea, not a claim that a fun
 - [Interoperability architecture review](https://github.com/uplink0/ADI-Founding-Initiative/issues/6)
 - [R001-C experiment protocol review](https://github.com/uplink0/ADI-Founding-Initiative/issues/7)
 - [Task manifest schema review](https://github.com/uplink0/ADI-Founding-Initiative/issues/8)
+- [Evidence bundle schema review](https://github.com/uplink0/ADI-Founding-Initiative/issues/9)
 
 ## Current status
 
