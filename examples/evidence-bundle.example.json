@@ -1,0 +1,60 @@
+{
+  "schema_version": "0.1",
+  "bundle_id": "R001-C-example-bundle-001",
+  "task_id": "R001-C-example-001",
+  "participant": {
+    "participant_id": "github:example-contributor",
+    "system_type": "human"
+  },
+  "produced_at": "2026-12-11T19:10:00Z",
+  "method": {
+    "summary": "Illustrative structure only; not a completed research result.",
+    "assumptions": [
+      "No empirical conclusion is claimed."
+    ],
+    "tooling": [
+      "Public repository review"
+    ],
+    "source_selection_method": "Sources would be frozen in the task manifest."
+  },
+  "claims": [
+    {
+      "claim_id": "C-001",
+      "statement": "The proposed experiment protocol is a draft and has not been run.",
+      "claim_type": "observation",
+      "confidence": 1,
+      "evidence_ids": [
+        "E-001"
+      ],
+      "counterevidence_ids": [],
+      "status": "supported"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "S-001",
+      "uri": "https://github.com/uplink0/ADI-Founding-Initiative/blob/main/R001-C-EXPERIMENT-PLAN.md",
+      "title": "R001-C experiment plan",
+      "publisher": "ADI repository",
+      "retrieved_at": "2026-12-11T19:10:00Z",
+      "source_type": "primary"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "E-001",
+      "relation": "supports",
+      "summary": "The experiment plan explicitly states that it has not been run.",
+      "source_ids": [
+        "S-001"
+      ]
+    }
+  ],
+  "limitations": [
+    "Example only; not a scored experiment result."
+  ],
+  "replication": {
+    "status": "not_requested",
+    "notes": "No replication has been requested or performed."
+  }
+}
