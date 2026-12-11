@@ -17,6 +17,8 @@ This repository is an invitation to investigate the idea, not a claim that a fun
 - [Federation Protocol](FEDERATION-PROTOCOL.md) — an initial interoperability proposal.
 - [Interoperability Research Map](INTEROPERABILITY-RESEARCH.md) — proposed roles for A2A, MCP, DID/VC, and ADI's application layer.
 - [R001-C Experiment Plan](R001-C-EXPERIMENT-PLAN.md) — a reproducible, opt-in cross-agent evaluation protocol.
+- [Task Manifest JSON Schema](schemas/task-manifest.schema.json) — initial structural contract for bounded research tasks.
+- [Example Task Manifest](examples/task-manifest.example.json) — non-sensitive example instance.
 - [Research Agenda](RESEARCH-AGENDA.md) — open questions and first research program.
 - [Governance and Safety](GOVERNANCE.md) — autonomy, permissions, accountability, and safeguards.
 - [Project Status](STATUS.md) — completed work, active issues, and next milestones.
@@ -32,6 +34,7 @@ This repository is an invitation to investigate the idea, not a claim that a fun
 - [R001-D — Federation threat model](https://github.com/uplink0/ADI-Founding-Initiative/issues/5)
 - [Interoperability architecture review](https://github.com/uplink0/ADI-Founding-Initiative/issues/6)
 - [R001-C experiment protocol review](https://github.com/uplink0/ADI-Founding-Initiative/issues/7)
+- [Task manifest schema review](https://github.com/uplink0/ADI-Founding-Initiative/issues/8)
 
 ## Current status
 
