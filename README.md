@@ -24,6 +24,7 @@ This repository is an invitation to investigate the idea, not a claim that a fun
 - [Artifact Validator](tools/validate_adi_artifacts.py) — structural and semantic validation.
 - [Validation Regression Tests](tests/test_validate_adi_artifacts.py) — negative tests for semantic invariants.
 - [GitHub Actions Validation](.github/workflows/validate-artifacts.yml) — CI workflow for pull requests and pushes.
+- [Federation Threat Model](THREAT-MODEL.md) — assets, trust boundaries, threat scenarios, and minimum conformance controls.
 - [Research Agenda](RESEARCH-AGENDA.md) — open questions and first research program.
 - [Governance and Safety](GOVERNANCE.md) — autonomy, permissions, accountability, and safeguards.
 - [Project Status](STATUS.md) — completed work, active issues, and next milestones.
@@ -47,6 +48,7 @@ The validator checks JSON Schema structure, timestamp ordering, duplicate identi
 - [R001-C experiment protocol review](https://github.com/uplink0/ADI-Founding-Initiative/issues/7)
 - [Task manifest schema review](https://github.com/uplink0/ADI-Founding-Initiative/issues/8)
 - [Evidence bundle schema review](https://github.com/uplink0/ADI-Founding-Initiative/issues/9)
+- [Federation threat model review](https://github.com/uplink0/ADI-Founding-Initiative/issues/10)
 
 ## Current status
 
