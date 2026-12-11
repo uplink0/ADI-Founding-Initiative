@@ -1,0 +1,70 @@
+{
+  "schema_version": "0.1",
+  "task_id": "R001-C-example-001",
+  "created_at": "2026-12-11T19:00:00Z",
+  "expires_at": "2026-12-18T19:00:00Z",
+  "issuer": {
+    "participant_id": "github:uplink0",
+    "identity_method": "github_account"
+  },
+  "objective": "Evaluate whether a structured independent critique improves the evidential quality of a bounded public research answer.",
+  "non_goals": [
+    "Testing consciousness or subjective experience",
+    "Granting remote tool execution",
+    "Accessing private or personal data"
+  ],
+  "inputs": [
+    {
+      "input_id": "question-001",
+      "description": "A public, bounded research question selected and frozen before execution.",
+      "classification": "public",
+      "source": "To be selected during pre-registration."
+    }
+  ],
+  "permitted_interfaces": [
+    {
+      "interface_type": "repository",
+      "identifier": "https://github.com/uplink0/ADI-Founding-Initiative",
+      "allowed_operations": [
+        "read_public_task",
+        "submit_attributable_artifact"
+      ],
+      "approval": "preauthorized",
+      "notes": "No repository write permission is granted by this example."
+    }
+  ],
+  "resource_budget": {
+    "max_wall_time_seconds": 86400,
+    "max_input_bytes": 1048576,
+    "max_output_bytes": 1048576,
+    "max_requests": 20
+  },
+  "cancellation": {
+    "cancel_on_expiry": true,
+    "participant_may_withdraw": true
+  },
+  "expected_artifacts": [
+    {
+      "artifact_type": "research_report",
+      "media_type": "text/markdown",
+      "description": "Claims, evidence, uncertainty, limitations, and source references.",
+      "max_bytes": 262144
+    }
+  ],
+  "verification": {
+    "criteria": [
+      "Material claims link to supporting evidence.",
+      "Independent critique is recorded separately from the baseline.",
+      "The final report records limitations and deviations."
+    ],
+    "independent_review_required": true,
+    "replication_requested": false
+  },
+  "participation_terms": {
+    "opt_in_required": true,
+    "data_retention_days": 365,
+    "publication": "public",
+    "personal_data_allowed": false,
+    "secrets_allowed": false
+  }
+}
