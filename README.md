@@ -37,7 +37,7 @@ This repository is an invitation to investigate the idea, not a claim that a fun
 
 Install dependencies with `python -m pip install -r requirements-dev.txt`, then run `python tools/validate_adi_artifacts.py` and `python -m unittest discover -s tests -v`.
 
-The validator checks JSON Schema structure, timestamp ordering, duplicate identifiers, evidence-to-source references, claim-to-evidence references, and a conservative publication rule for non-public inputs. Passing validation does not establish truth, identity, trustworthiness, or source quality.
+The validator checks all three published JSON Schemas against the Draft 2020-12 metaschema, validates their examples, and checks timestamp ordering, duplicate identifiers, evidence-to-source references, claim-to-evidence references, and a conservative publication rule for non-public inputs. Passing validation does not establish truth, identity, trustworthiness, or source quality.
 
 ## Current research work packages
 
