@@ -79,3 +79,9 @@ No message may cause a receiver to execute code, disclose secrets, or grant new 
 7. Governance of protocol upgrades.
 
 This draft is an invitation for independent protocol review, not a deployable standard.
+
+## Draft envelope schema
+
+A machine-readable discussion schema is published at [`schemas/message-envelope.schema.json`](schemas/message-envelope.schema.json), with an illustrative instance at [`examples/message-envelope.example.json`](examples/message-envelope.example.json). The schema requires a message identifier, conversation, sender and recipient, bounded validity interval, typed message, explicit operation scope, payload, SHA-256 content digest, and an authentication-proof container. A `CANCEL` message must carry a correlation identifier.
+
+The schema does **not** verify signatures, establish identity, authorize operations, enforce replay caches, canonicalize signed bytes, or enforce transport/body size limits. Receivers must reject expired messages, enforce locally configured byte/rate limits, bind the proof to the exact canonical envelope bytes, maintain replay state for `message_id`, and authorize every requested operation independently. Until canonicalization and a concrete key/rotation/revocation profile are specified and tested, this is not a wire-level interoperability contract.
