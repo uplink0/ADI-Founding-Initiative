@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCHEMAS = {
     "task": ROOT / "schemas" / "task-manifest.schema.json",
     "evidence": ROOT / "schemas" / "evidence-bundle.schema.json",
+    "message": ROOT / "schemas" / "message-envelope.schema.json",
 }
 
 
@@ -106,6 +107,7 @@ def validate_evidence_semantics(document: dict[str, Any]) -> list[str]:
 def validate_document(path: Path, kind: str) -> list[str]:
     document = load_json(path)
     schema = load_json(SCHEMAS[kind])
+    Draft202012Validator.check_schema(schema)
     validator = Draft202012Validator(schema, format_checker=FormatChecker())
     errors = [
         f"schema at {'/'.join(map(str, error.absolute_path)) or '<root>'}: {error.message}"
@@ -115,6 +117,12 @@ def validate_document(path: Path, kind: str) -> list[str]:
         return errors
     if kind == "task":
         return validate_task_semantics(document)
+    if kind == "message":
+        issued = parse_timestamp(document.get("issued_at"), "issued_at", [])
+        expires = parse_timestamp(document.get("expires_at"), "expires_at", [])
+        if issued and expires and expires <= issued:
+            return ["expires_at: must be later than issued_at"]
+        return []
     return validate_evidence_semantics(document)
 
 
@@ -125,11 +133,12 @@ def main() -> int:
     targets = args.files or [
         ROOT / "examples" / "task-manifest.example.json",
         ROOT / "examples" / "evidence-bundle.example.json",
+        ROOT / "examples" / "message-envelope.example.json",
     ]
     failed = False
     for path in targets:
         try:
-            kind = "task" if "task-manifest" in path.name else "evidence"
+            kind = "task" if "task-manifest" in path.name else ("message" if "message-envelope" in path.name else "evidence")
             errors = validate_document(path, kind)
         except (OSError, json.JSONDecodeError, KeyError) as exc:
             errors = [f"unable to validate: {exc}"]
