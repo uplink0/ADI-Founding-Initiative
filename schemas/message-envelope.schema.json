@@ -7,6 +7,7 @@
   "additionalProperties": false,
   "required": [
     "protocol",
+    "protocol_version",
     "message_id",
     "conversation_id",
     "sender",
