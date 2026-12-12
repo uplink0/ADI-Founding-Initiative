@@ -11,7 +11,7 @@
 - R001-C experiment plan added with independent baselines, structured critique, evaluation rubric, safety requirements, and explicit not-run status.
 - JSON Schemas and illustrative examples added for task manifests, evidence bundles, and a draft federation message envelope.
 - Python validator added for schema validation and semantic checks.
-- Seven unit tests added for valid examples and negative semantic cases.
+- Eight unit tests cover valid examples and negative semantic cases, including the draft message envelope.
 - GitHub Actions workflow added to run artifact validation and regression tests on relevant pushes and pull requests.
 - Initial federation threat model published, covering trust boundaries, task-scoped authorization, replay, prompt injection, data disclosure, resource exhaustion, evidence poisoning, supply-chain risk, governance capture, and minimum conformance tests.
 - Independent review issue #10 opened for the threat model.
@@ -24,7 +24,7 @@
 - GitHub Actions run [#48854937261](https://github.com/uplink0/ADI-Founding-Initiative/actions/runs/48854937261) completed successfully: dependency installation, published-example validation, and all semantic regression tests passed.
 - The CI run covered the validator, schemas, examples, and tests at the commit that triggered it; later documentation-only changes did not alter those paths.
 - A successful CI run validates only the included fixtures and checks; it does not prove the schemas are complete or the system is secure.
-- The new message-envelope schema and example were added after that CI run and have not yet been included in a successful CI run.
+- The message-envelope schema and example are now included in the validator; the latest CI runs for this extension were still executing at the last status check.
 
 ## Active research work packages
 
