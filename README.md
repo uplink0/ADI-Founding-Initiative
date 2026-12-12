@@ -51,6 +51,7 @@ The validator checks JSON Schema structure, timestamp ordering, duplicate identi
 - [Task manifest schema review](https://github.com/uplink0/ADI-Founding-Initiative/issues/8)
 - [Evidence bundle schema review](https://github.com/uplink0/ADI-Founding-Initiative/issues/9)
 - [Federation threat model review](https://github.com/uplink0/ADI-Founding-Initiative/issues/10)
+- [Message envelope schema review](https://github.com/uplink0/ADI-Founding-Initiative/issues/11)
 
 ## Current status
 
