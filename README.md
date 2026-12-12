@@ -19,6 +19,8 @@ This repository is an invitation to investigate the idea, not a claim that a fun
 - [R001-C Experiment Plan](R001-C-EXPERIMENT-PLAN.md) — a reproducible, opt-in cross-agent evaluation protocol.
 - [Task Manifest JSON Schema](schemas/task-manifest.schema.json) — initial structural contract for bounded research tasks.
 - [Example Task Manifest](examples/task-manifest.example.json) — non-sensitive example instance.
+- [Federation Message Envelope JSON Schema](schemas/message-envelope.schema.json) — draft transport-independent envelope; not yet a wire-level security profile.
+- [Example Message Envelope](examples/message-envelope.example.json) — illustrative only; its proof is a placeholder.
 - [Evidence Bundle JSON Schema](schemas/evidence-bundle.schema.json) — initial structure for claims, evidence, sources, limitations, and replication status.
 - [Example Evidence Bundle](examples/evidence-bundle.example.json) — illustrative, non-result example.
 - [Artifact Validator](tools/validate_adi_artifacts.py) — structural and semantic validation.
