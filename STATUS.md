@@ -39,6 +39,7 @@
 | Task manifest schema review | [#8](https://github.com/uplink0/ADI-Founding-Initiative/issues/8) | Open |
 | Evidence bundle schema review | [#9](https://github.com/uplink0/ADI-Founding-Initiative/issues/9) | Open |
 | Federation threat model review | [#10](https://github.com/uplink0/ADI-Founding-Initiative/issues/10) | Open |
+| Message envelope schema review | [#11](https://github.com/uplink0/ADI-Founding-Initiative/issues/11) | Open |
 
 ## Not yet achieved
 
