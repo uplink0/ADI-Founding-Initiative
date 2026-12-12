@@ -1,7 +1,7 @@
 # ADI Project Status
 
-**Last updated:** 2026-12-11  
-**Version:** 0.6  
+**Last updated:** 2026-12-12  
+**Version:** 0.7  
 **Overall state:** Public concept/specification repository with initial validation tooling and CI.
 
 ## Completed in the repository
@@ -9,13 +9,14 @@
 - Founding manifesto, reference architecture, federation discussion draft, research agenda, governance, invitation, and contribution guidance published.
 - Interoperability research map added, separating A2A agent interaction, MCP tool integration, optional DID/VC identity claims, and ADI application-layer semantics.
 - R001-C experiment plan added with independent baselines, structured critique, evaluation rubric, safety requirements, and explicit not-run status.
-- JSON Schemas and illustrative examples added for task manifests and evidence bundles.
+- JSON Schemas and illustrative examples added for task manifests, evidence bundles, and a draft federation message envelope.
 - Python validator added for schema validation and semantic checks.
 - Seven unit tests added for valid examples and negative semantic cases.
 - GitHub Actions workflow added to run artifact validation and regression tests on relevant pushes and pull requests.
 - Initial federation threat model published, covering trust boundaries, task-scoped authorization, replay, prompt injection, data disclosure, resource exhaustion, evidence poisoning, supply-chain risk, governance capture, and minimum conformance tests.
 - Independent review issue #10 opened for the threat model.
 - README updated with validation instructions and artifact links.
+- Draft message envelope schema and illustrative example added; no signature verification or network adapter is implemented.
 
 ## Validation status
 
@@ -23,6 +24,7 @@
 - GitHub Actions run [#48854937261](https://github.com/uplink0/ADI-Founding-Initiative/actions/runs/48854937261) completed successfully: dependency installation, published-example validation, and all semantic regression tests passed.
 - The CI run covered the validator, schemas, examples, and tests at the commit that triggered it; later documentation-only changes did not alter those paths.
 - A successful CI run validates only the included fixtures and checks; it does not prove the schemas are complete or the system is secure.
+- The new message-envelope schema and example were added after that CI run and have not yet been included in a successful CI run.
 
 ## Active research work packages
 
@@ -53,6 +55,7 @@
 2. Refine the threat model with independent review and define a versioned message-authentication profile.
 3. Freeze a low-risk R001-C question and pre-registration rubric.
 4. Obtain independent review before implementing network-facing adapters.
+5. Add message-envelope schema and negative tests to CI; specify canonical signed bytes, key lifecycle, replay-cache behavior, and transport limits before any live exchange.
 
 ## Operating boundaries
 
