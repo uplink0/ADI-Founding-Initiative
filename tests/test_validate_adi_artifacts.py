@@ -19,6 +19,9 @@ class ADIArtifactValidationTests(unittest.TestCase):
         self.assertEqual(validate_document(ROOT / "examples/task-manifest.example.json", "task"), [])
         self.assertEqual(validate_document(ROOT / "examples/evidence-bundle.example.json", "evidence"), [])
 
+    def test_message_envelope_example_passes_schema_and_semantics(self):
+        self.assertEqual(validate_document(ROOT / "examples/message-envelope.example.json", "message"), [])
+
     def test_task_expiry_must_follow_creation(self):
         self.task["expires_at"] = self.task["created_at"]
         self.assertTrue(any("must be later" in error for error in validate_task_semantics(self.task)))
