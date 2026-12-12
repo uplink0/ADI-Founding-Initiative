@@ -1,0 +1,27 @@
+{
+  "protocol": "adi-federation",
+  "protocol_version": "0.1",
+  "message_id": "5d2f3a5e-2c3b-4a1f-8b7d-9e0f1a2b3c4d",
+  "conversation_id": "r001c-review-01",
+  "sender": "participant:example-a",
+  "recipient": "participant:example-b",
+  "issued_at": "2026-12-12T18:00:00Z",
+  "expires_at": "2026-12-12T18:05:00Z",
+  "message_type": "TASK_OFFER",
+  "scope": {
+    "task_id": "R001-C-EXAMPLE",
+    "requested_operations": [
+      "read_task",
+      "submit_result"
+    ]
+  },
+  "payload": {
+    "summary": "Illustrative bounded task offer; no real participant or task is implied."
+  },
+  "content_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "authentication": {
+    "scheme": "ed25519_detached",
+    "key_id": "did:example:participant-a#key-1",
+    "proof": "BASE64_SIGNATURE_PLACEHOLDER"
+  }
+}
