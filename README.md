@@ -15,6 +15,7 @@ This repository is an invitation to investigate the idea, not a claim that a fun
 - [Founding Manifesto](MANIFESTO.md) — the philosophical starting point.
 - [Architecture](ARCHITECTURE.md) — a proposed layered system design.
 - [Federation Protocol](FEDERATION-PROTOCOL.md) — an initial interoperability proposal.
+- [Message Security Profile](MESSAGE-SECURITY-PROFILE.md) — proposed canonicalization, detached signatures, replay handling, and key lifecycle; review pending.
 - [Interoperability Research Map](INTEROPERABILITY-RESEARCH.md) — proposed roles for A2A, MCP, DID/VC, and ADI's application layer.
 - [R001-C Experiment Plan](R001-C-EXPERIMENT-PLAN.md) — a reproducible, opt-in cross-agent evaluation protocol.
 - [Task Manifest JSON Schema](schemas/task-manifest.schema.json) — initial structural contract for bounded research tasks.
@@ -27,6 +28,7 @@ This repository is an invitation to investigate the idea, not a claim that a fun
 - [Validation Regression Tests](tests/test_validate_adi_artifacts.py) — negative tests for semantic invariants.
 - [GitHub Actions Validation](.github/workflows/validate-artifacts.yml) — CI workflow for pull requests and pushes.
 - [Federation Threat Model](THREAT-MODEL.md) — assets, trust boundaries, threat scenarios, and minimum conformance controls.
+- [Message Security Profile Review](https://github.com/uplink0/ADI-Founding-Initiative/issues/12) — independent review request for the proposed security profile.
 - [Research Agenda](RESEARCH-AGENDA.md) — open questions and first research program.
 - [Governance and Safety](GOVERNANCE.md) — autonomy, permissions, accountability, and safeguards.
 - [Project Status](STATUS.md) — completed work, active issues, and next milestones.
