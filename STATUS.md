@@ -1,7 +1,7 @@
 # ADI Project Status
 
-**Last updated:** 2026-12-12  
-**Version:** 0.7  
+**Last updated:** 2026-12-13  
+**Version:** 0.8  
 **Overall state:** Public concept/specification repository with initial validation tooling and CI.
 
 ## Completed in the repository
@@ -17,6 +17,7 @@
 - Independent review issue #10 opened for the threat model.
 - README updated with validation instructions and artifact links.
 - Draft message envelope schema and illustrative example added; no signature verification or network adapter is implemented.
+- Proposed message security profile added: JCS/Ed25519 candidate, detached-signature scope, replay handling, key lifecycle, and fail-closed requirements. Independent review requested in issue #12; no cryptographic implementation is claimed.
 
 ## Validation status
 
@@ -24,7 +25,7 @@
 - GitHub Actions run [#48854937261](https://github.com/uplink0/ADI-Founding-Initiative/actions/runs/48854937261) completed successfully: dependency installation, published-example validation, and all semantic regression tests passed.
 - The CI run covered the validator, schemas, examples, and tests at the commit that triggered it; later documentation-only changes did not alter those paths.
 - A successful CI run validates only the included fixtures and checks; it does not prove the schemas are complete or the system is secure.
-- The message-envelope schema and example are now included in the validator; the latest CI runs for this extension were still executing at the last status check.
+- The message-envelope schema and example are included in the validator. Earlier CI runs reported success; this run did not modify validator code or claim a new CI execution.
 
 ## Active research work packages
 
@@ -56,7 +57,13 @@
 2. Refine the threat model with independent review and define a versioned message-authentication profile.
 3. Freeze a low-risk R001-C question and pre-registration rubric.
 4. Obtain independent review before implementing network-facing adapters.
-5. Add message-envelope schema and negative tests to CI; specify canonical signed bytes, key lifecycle, replay-cache behavior, and transport limits before any live exchange.
+5. Obtain independent review of the proposed message-security profile and convert agreed rules into executable conformance vectors before any live exchange.
+
+## Latest additions (2026-12-13)
+
+- `MESSAGE-SECURITY-PROFILE.md` records a proposed, versioned security profile and its unresolved decisions.
+- Issue [#12](https://github.com/uplink0/ADI-Founding-Initiative/issues/12) requests independent review and concrete test vectors.
+- No endpoint, signature verifier, replay store, key directory, or cross-agent exchange was implemented in this update.
 
 ## Operating boundaries
 
