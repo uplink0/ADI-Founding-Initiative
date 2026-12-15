@@ -8,13 +8,14 @@ identity, safety, or source quality.
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 from jsonschema import Draft202012Validator, FormatChecker
+
+from tools.strict_json import strict_load
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,8 +27,8 @@ SCHEMAS = {
 
 
 def load_json(path: Path) -> Any:
-    with path.open("r", encoding="utf-8") as handle:
-        return json.load(handle)
+    """Load JSON while rejecting duplicate members and non-standard constants."""
+    return strict_load(path)
 
 
 def parse_timestamp(value: str, field: str, errors: list[str]) -> datetime | None:
@@ -81,7 +82,7 @@ def validate_task_semantics(document: dict[str, Any]) -> list[str]:
 
 def validate_evidence_semantics(document: dict[str, Any]) -> list[str]:
     errors: list[str] = []
-    claim_ids = unique_ids(document.get("claims", []), "claim_id", "claims", errors)
+    unique_ids(document.get("claims", []), "claim_id", "claims", errors)
     source_ids = unique_ids(document.get("sources", []), "source_id", "sources", errors)
     evidence_ids = unique_ids(document.get("evidence", []), "evidence_id", "evidence", errors)
 
@@ -97,10 +98,6 @@ def validate_evidence_semantics(document: dict[str, Any]) -> list[str]:
             for evidence_id in claim.get(field, []):
                 if evidence_id not in evidence_ids:
                     errors.append(f"claim[{claim_id}].{field}: unknown evidence_id {evidence_id}")
-
-    # Keep claim_ids available for future cross-bundle references; current schema
-    # intentionally does not allow evidence objects to refer back to claims.
-    _ = claim_ids
     return errors
 
 
@@ -118,11 +115,12 @@ def validate_document(path: Path, kind: str) -> list[str]:
     if kind == "task":
         return validate_task_semantics(document)
     if kind == "message":
-        issued = parse_timestamp(document.get("issued_at"), "issued_at", [])
-        expires = parse_timestamp(document.get("expires_at"), "expires_at", [])
+        semantic_errors: list[str] = []
+        issued = parse_timestamp(document.get("issued_at"), "issued_at", semantic_errors)
+        expires = parse_timestamp(document.get("expires_at"), "expires_at", semantic_errors)
         if issued and expires and expires <= issued:
-            return ["expires_at: must be later than issued_at"]
-        return []
+            semantic_errors.append("expires_at: must be later than issued_at")
+        return semantic_errors
     return validate_evidence_semantics(document)
 
 
@@ -140,7 +138,7 @@ def main() -> int:
         try:
             kind = "task" if "task-manifest" in path.name else ("message" if "message-envelope" in path.name else "evidence")
             errors = validate_document(path, kind)
-        except (OSError, json.JSONDecodeError, KeyError) as exc:
+        except (OSError, ValueError, KeyError) as exc:
             errors = [f"unable to validate: {exc}"]
         if errors:
             failed = True
