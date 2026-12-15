@@ -1,7 +1,7 @@
 # ADI Project Status
 
-**Last updated:** 2026-12-14  
-**Version:** 0.9  
+**Last updated:** 2026-12-15  
+**Version:** 1.0  
 **Overall state:** Public concept/specification repository with initial validation tooling and CI.
 
 ## Completed
@@ -11,18 +11,20 @@
 - JSON Schemas and illustrative examples for task manifests, evidence bundles, and message envelopes.
 - Python schema/semantic validator and GitHub Actions workflow.
 - Initial federation threat model and proposed JCS/Ed25519 message-security profile; independent review pending.
-- Added a standalone strict JSON parsing utility and tests. It rejects duplicate object member names and non-standard numeric constants rather than accepting parser-dependent input.
+- Standalone strict JSON parser rejecting duplicate object member names and non-standard numeric constants.
+- Integrated strict JSON parsing into the artifact validator: both schemas and candidate documents are loaded through the strict parser.
+- Added validator-level negative tests for duplicate members and NaN, alongside existing semantic regression tests.
 
 ## Validation status
 
-- Previous CI run [#49008341063](https://github.com/uplink0/ADI-Founding-Initiative/actions/runs/49008341063) passed the earlier artifact validator and eight regression tests.
-- The strict JSON utility is a new standalone module. It has not yet been integrated into the main artifact validator or any network receiver.
-- No CI result for this revision is claimed here.
+- The validator's JSON loading path now rejects duplicate object members and NaN/Infinity before JSON Schema evaluation.
+- The CI workflow runs the artifact validator and unittest suite on relevant pushes and pull requests.
+- The latest CI result for the integration commit must be checked in GitHub Actions; no success is claimed until the run completes.
 - Schema/unit-test success does not prove cryptographic authenticity, authorization, replay safety, security, or scientific truth.
 
 ## Open review
 
-Issues #1–#12 remain the research/review backlog. No independent review response or external participant has been verified as of this update.
+Issues #1–#12 remain the research/review backlog. Issues #11 and #12 have no comments at the time of this update. No independent review response or external participant has been verified.
 
 ## Not achieved
 
@@ -33,7 +35,7 @@ Issues #1–#12 remain the research/review backlog. No independent review respon
 
 ## Next milestones
 
-1. Integrate strict JSON parsing into the main validator and add regression coverage there.
+1. Confirm CI for strict-parser integration and add a size/depth-bounded parser policy.
 2. Freeze the exact signed-object definition and canonicalization test vectors.
 3. Add deterministic Ed25519 vectors and a local-only verifier only after the signing input is unambiguous.
 4. Specify durable replay state under restart, concurrency, and storage failure.
