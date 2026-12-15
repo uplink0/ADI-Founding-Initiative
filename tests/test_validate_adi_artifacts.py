@@ -1,4 +1,5 @@
 import json
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -21,6 +22,24 @@ class ADIArtifactValidationTests(unittest.TestCase):
 
     def test_message_envelope_example_passes_schema_and_semantics(self):
         self.assertEqual(validate_document(ROOT / "examples/message-envelope.example.json", "message"), [])
+
+    def test_validator_rejects_duplicate_members_before_schema_validation(self):
+        source = (ROOT / "examples/message-envelope.example.json").read_text(encoding="utf-8")
+        marker = '"protocol":'
+        self.assertIn(marker, source)
+        duplicate = source.replace(marker, '"protocol": "adi-federation",\n  "protocol":', 1)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "message-envelope.example.json"
+            path.write_text(duplicate, encoding="utf-8")
+            errors = validate_document(path, "message")
+        self.assertTrue(any("duplicate JSON member" in error for error in errors))
+
+    def test_validator_rejects_nonstandard_numeric_constants(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "message-envelope.example.json"
+            path.write_text('{"payload":{"n":NaN}}', encoding="utf-8")
+            errors = validate_document(path, "message")
+        self.assertTrue(any("non-standard JSON numeric constant" in error for error in errors))
 
     def test_task_expiry_must_follow_creation(self):
         self.task["expires_at"] = self.task["created_at"]
