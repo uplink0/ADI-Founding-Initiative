@@ -35,7 +35,7 @@ python tools/validate_adi_artifacts.py
 python -m unittest discover -s tests -v
 ```
 
-Security-sensitive JSON must reject duplicate object member names: parsers that silently keep the first or last duplicate can disagree about the meaning of the same bytes. Non-standard numeric constants such as NaN and Infinity are also rejected by the strict parser. This is a parsing primitive; it is not yet wired into the artifact validator or a network receiver.
+The artifact validator now uses the strict JSON loader for both input documents and schemas. Duplicate object member names and non-standard numeric constants (NaN and Infinity) are rejected before schema validation. Regression tests exercise this integration for message-envelope input, in addition to standalone parser tests.
 
 Passing schema validation does not establish truth, identity, signature validity, authorization, replay safety, or source quality. The cryptographic security profile remains a proposal; no verifier or network adapter is implemented.
 
