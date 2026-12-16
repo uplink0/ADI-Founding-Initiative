@@ -35,7 +35,7 @@ python tools/validate_adi_artifacts.py
 python -m unittest discover -s tests -v
 ```
 
-The artifact validator now uses the strict JSON loader for both input documents and schemas. Duplicate object member names and non-standard numeric constants (NaN and Infinity) are rejected before schema validation. Regression tests exercise this integration for message-envelope input, in addition to standalone parser tests.
+The artifact validator uses the strict JSON loader for both input documents and schemas. The loader rejects duplicate object member names, non-standard numeric constants (NaN and Infinity), non-UTF-8 input, documents larger than 1 MiB, and structural nesting deeper than 64 levels before schema validation. Limits are configurable by callers of `strict_load`; tests cover scanner behavior around brackets and escaped quotes. These are parser resource bounds, not a complete defense against every denial-of-service condition.
 
 Passing schema validation does not establish truth, identity, signature validity, authorization, replay safety, or source quality. The cryptographic security profile remains a proposal; no verifier or network adapter is implemented.
 
