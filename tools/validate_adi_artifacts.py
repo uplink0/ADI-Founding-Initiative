@@ -106,8 +106,11 @@ def validate_evidence_semantics(document: dict[str, Any]) -> list[str]:
 
 
 def validate_document(path: Path, kind: str) -> list[str]:
-    document = load_json(path)
-    schema = load_json(SCHEMAS[kind])
+    try:
+        document = load_json(path)
+        schema = load_json(SCHEMAS[kind])
+    except (OSError, ValueError) as exc:
+        return [f"invalid JSON input or schema: {exc}"]
     Draft202012Validator.check_schema(schema)
     validator = Draft202012Validator(schema, format_checker=FormatChecker())
     errors = [
