@@ -1,7 +1,7 @@
 # ADI Project Status
 
-**Last updated:** 2026-12-15  
-**Version:** 1.0  
+**Last updated:** 2026-12-16  
+**Version:** 1.1  
 **Overall state:** Public concept/specification repository with initial validation tooling and CI.
 
 ## Completed
@@ -11,20 +11,21 @@
 - JSON Schemas and illustrative examples for task manifests, evidence bundles, and message envelopes.
 - Python schema/semantic validator and GitHub Actions workflow.
 - Initial federation threat model and proposed JCS/Ed25519 message-security profile; independent review pending.
-- Standalone strict JSON parser rejecting duplicate object member names and non-standard numeric constants.
-- Integrated strict JSON parsing into the artifact validator: both schemas and candidate documents are loaded through the strict parser.
-- Added validator-level negative tests for duplicate members and NaN, alongside existing semantic regression tests.
+- Strict JSON loading integrated into the artifact validator for schemas and candidate documents.
+- Parser rejects duplicate object members, NaN/Infinity, non-UTF-8 input, files larger than 1 MiB, and nesting deeper than 64 structural levels by default.
+- Added parser tests for size/depth limits and lexical edge cases involving brackets and escaped quotes.
 
 ## Validation status
 
-- The validator's JSON loading path now rejects duplicate object members and NaN/Infinity before JSON Schema evaluation.
-- The CI workflow runs the artifact validator and unittest suite on relevant pushes and pull requests.
-- The latest CI result for the integration commit must be checked in GitHub Actions; no success is claimed until the run completes.
+- Existing validator-level tests cover duplicate members and NaN in message-envelope input.
+- Standalone strict-parser tests now cover duplicate keys, non-standard constants, byte limits, nesting limits, and string-scanner edge cases.
+- CI is configured to run the artifact validator and unittest suite on relevant pushes and pull requests. The current commit's run must be checked before claiming success.
+- Parser limits reduce resource-exhaustion exposure but do not establish comprehensive denial-of-service resistance.
 - Schema/unit-test success does not prove cryptographic authenticity, authorization, replay safety, security, or scientific truth.
 
 ## Open review
 
-Issues #1–#12 remain the research/review backlog. Issues #11 and #12 have no comments at the time of this update. No independent review response or external participant has been verified.
+Issues #1–#12 remain the research/review backlog. Issues #11 and #12 have no comments in the last inspected repository snapshot. No independent review response or external participant has been verified.
 
 ## Not achieved
 
@@ -35,7 +36,7 @@ Issues #1–#12 remain the research/review backlog. Issues #11 and #12 have no c
 
 ## Next milestones
 
-1. Confirm CI for strict-parser integration and add a size/depth-bounded parser policy.
+1. Confirm CI for the bounded-parser changes.
 2. Freeze the exact signed-object definition and canonicalization test vectors.
 3. Add deterministic Ed25519 vectors and a local-only verifier only after the signing input is unambiguous.
 4. Specify durable replay state under restart, concurrency, and storage failure.
