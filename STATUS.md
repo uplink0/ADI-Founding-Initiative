@@ -19,7 +19,7 @@
 
 - Existing validator-level tests cover duplicate members and NaN in message-envelope input.
 - Standalone strict-parser tests now cover duplicate keys, non-standard constants, byte limits, nesting limits, and string-scanner edge cases.
-- CI is configured to run the artifact validator and unittest suite on relevant pushes and pull requests. The current commit's run must be checked before claiming success.
+- GitHub Actions run [#49871423631](https://github.com/uplink0/ADI-Founding-Initiative/actions/runs/49871423631) completed successfully for commit `2b90e60ab24d1b71d15bd85c3f337fefdea1f78a`, including artifact validation and the unittest suite (19 tests). Earlier runs failed due to a direct-script import path and uncaught parser exceptions; both were corrected before this successful run.
 - Parser limits reduce resource-exhaustion exposure but do not establish comprehensive denial-of-service resistance.
 - Schema/unit-test success does not prove cryptographic authenticity, authorization, replay safety, security, or scientific truth.
 
