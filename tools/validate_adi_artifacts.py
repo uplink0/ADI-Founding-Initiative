@@ -15,7 +15,11 @@ from typing import Any
 
 from jsonschema import Draft202012Validator, FormatChecker
 
-from tools.strict_json import strict_load
+try:
+    # Works both as `python tools/validate_adi_artifacts.py` and as a package import.
+    from tools.strict_json import strict_load
+except ModuleNotFoundError:
+    from strict_json import strict_load
 
 
 ROOT = Path(__file__).resolve().parents[1]
