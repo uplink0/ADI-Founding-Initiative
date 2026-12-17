@@ -16,6 +16,7 @@ This repository is an invitation to investigate the idea, not a claim that a fun
 - [Architecture](ARCHITECTURE.md)
 - [Federation Protocol](FEDERATION-PROTOCOL.md)
 - [Message Security Profile](MESSAGE-SECURITY-PROFILE.md) — proposal; review pending.
+- [ADR-001: Signed Message Input and Digest Semantics](decisions/ADR-001-signed-message-input.md) — proposed exact Ed25519/JCS signing and payload-digest rules; review pending.
 - [Interoperability Research](INTEROPERABILITY-RESEARCH.md)
 - [R001-C Experiment Plan](R001-C-EXPERIMENT-PLAN.md) — not yet run.
 - [Task Manifest Schema](schemas/task-manifest.schema.json)
