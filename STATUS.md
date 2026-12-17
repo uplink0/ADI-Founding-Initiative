@@ -1,7 +1,7 @@
 # ADI Project Status
 
-**Last updated:** 2026-12-16  
-**Version:** 1.1  
+**Last updated:** 2026-12-17  
+**Version:** 1.2  
 **Overall state:** Public concept/specification repository with initial validation tooling and CI.
 
 ## Completed
@@ -11,6 +11,7 @@
 - JSON Schemas and illustrative examples for task manifests, evidence bundles, and message envelopes.
 - Python schema/semantic validator and GitHub Actions workflow.
 - Initial federation threat model and proposed JCS/Ed25519 message-security profile; independent review pending.
+- Added ADR-001 proposing an exact signing-object construction, domain-separation context, payload digest semantics, and failure behavior. This is a design proposal only; no signer or verifier exists.
 - Strict JSON loading integrated into the artifact validator for schemas and candidate documents.
 - Parser rejects duplicate object members, NaN/Infinity, non-UTF-8 input, files larger than 1 MiB, and nesting deeper than 64 structural levels by default.
 - Added parser tests for size/depth limits and lexical edge cases involving brackets and escaped quotes.
@@ -37,10 +38,11 @@ Issues #1–#12 remain the research/review backlog. Issues #11 and #12 have no c
 ## Next milestones
 
 1. Confirm CI for the bounded-parser changes.
-2. Freeze the exact signed-object definition and canonicalization test vectors.
-3. Add deterministic Ed25519 vectors and a local-only verifier only after the signing input is unambiguous.
-4. Specify durable replay state under restart, concurrency, and storage failure.
-5. Obtain independent review before network-facing adapters.
+2. Obtain review of ADR-001, especially whether the payload-only digest is useful or redundant.
+3. Freeze deterministic JCS and Ed25519 test vectors only after the signing input is accepted.
+4. Add deterministic Ed25519 vectors and a local-only verifier only after the signing input is accepted.
+5. Specify durable replay state under restart, concurrency, and storage failure.
+6. Obtain independent review before network-facing adapters.
 
 ## Operating boundaries
 
