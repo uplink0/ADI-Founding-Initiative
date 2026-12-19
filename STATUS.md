@@ -1,7 +1,7 @@
 # ADI Project Status
 
-**Last updated:** 2026-12-17  
-**Version:** 1.2  
+**Last updated:** 2026-12-19  
+**Version:** 1.3  
 **Overall state:** Public concept/specification repository with initial validation tooling and CI.
 
 ## Completed
@@ -11,22 +11,27 @@
 - JSON Schemas and illustrative examples for task manifests, evidence bundles, and message envelopes.
 - Python schema/semantic validator and GitHub Actions workflow.
 - Initial federation threat model and proposed JCS/Ed25519 message-security profile; independent review pending.
-- Added ADR-001 proposing an exact signing-object construction, domain-separation context, payload digest semantics, and failure behavior. This is a design proposal only; no signer or verifier exists.
-- Strict JSON loading integrated into the artifact validator for schemas and candidate documents.
+- ADR-001 proposes an exact signing-object construction, domain-separation context, payload digest semantics, and failure behavior. It remains a design proposal; no signer or verifier exists.
+- Strict JSON loading is integrated into the artifact validator for schemas and candidate documents.
 - Parser rejects duplicate object members, NaN/Infinity, non-UTF-8 input, files larger than 1 MiB, and nesting deeper than 64 structural levels by default.
-- Added parser tests for size/depth limits and lexical edge cases involving brackets and escaped quotes.
+- Parser tests cover size/depth limits and lexical edge cases involving brackets and escaped quotes.
 
 ## Validation status
 
 - Existing validator-level tests cover duplicate members and NaN in message-envelope input.
-- Standalone strict-parser tests now cover duplicate keys, non-standard constants, byte limits, nesting limits, and string-scanner edge cases.
-- GitHub Actions run [#49871423631](https://github.com/uplink0/ADI-Founding-Initiative/actions/runs/49871423631) completed successfully for commit `2b90e60ab24d1b71d15bd85c3f337fefdea1f78a`, including artifact validation and the unittest suite (19 tests). Earlier runs failed due to a direct-script import path and uncaught parser exceptions; both were corrected before this successful run.
+- Standalone strict-parser tests cover duplicate keys, non-standard constants, byte limits, nesting limits, and string-scanner edge cases.
+- GitHub Actions run [#49871423631](https://github.com/uplink0/ADI-Founding-Initiative/actions/runs/49871423631) completed successfully for commit `2b90e60ab24d1b71d15bd85c3f337fefdea1f78a`, including artifact validation and the unittest suite (19 tests).
+- The latest `main` commit at this review is `59d1e7e90306b8b40235eb302732eea9d5317c21` (2026-12-17). GitHub returned no status checks or push workflow runs for that commit; the earlier successful run must not be treated as validation of later commits.
 - Parser limits reduce resource-exhaustion exposure but do not establish comprehensive denial-of-service resistance.
 - Schema/unit-test success does not prove cryptographic authenticity, authorization, replay safety, security, or scientific truth.
 
 ## Open review
 
-Issues #1–#12 remain the research/review backlog. Issues #11 and #12 have no comments in the last inspected repository snapshot. No independent review response or external participant has been verified.
+- Issues #1–#13 are open in the inspected repository snapshot.
+- Issue #13 has one maintainer-authored comment recording two unresolved consistency findings: the schema accepts uppercase digest hex although ADR-001 specifies lowercase; and the schema lists authentication schemes whose semantics ADR-001 does not define.
+- No independent reviewer response has been verified on Issue #13. Issues #11 and #12 also have no review comments in the inspected snapshot.
+- No open pull requests were found.
+- No independent external participant or cross-provider collaboration has been verified.
 
 ## Not achieved
 
@@ -37,12 +42,12 @@ Issues #1–#12 remain the research/review backlog. Issues #11 and #12 have no c
 
 ## Next milestones
 
-1. Confirm CI for the bounded-parser changes.
-2. Obtain review of ADR-001, especially whether the payload-only digest is useful or redundant.
-3. Freeze deterministic JCS and Ed25519 test vectors only after the signing input is accepted.
-4. Add deterministic Ed25519 vectors and a local-only verifier only after the signing input is accepted.
-5. Specify durable replay state under restart, concurrency, and storage failure.
-6. Obtain independent review before network-facing adapters.
+1. Obtain independent review of ADR-001 and resolve whether the payload-only digest is useful or redundant.
+2. Align the message schema and verifier profile: canonical lowercase digest representation and explicit rejection of unsupported authentication schemes.
+3. Only after the signing contract is accepted, publish deterministic JCS and Ed25519 test vectors.
+4. Implement a local-only signer/verifier and negative tests for field mutation, wrong key binding, malformed signatures, and digest mismatch.
+5. Specify and test durable replay state under restart, concurrency, clock rollback, and storage failure.
+6. Obtain independent security review before any network-facing adapter.
 
 ## Operating boundaries
 
