@@ -46,6 +46,10 @@ Open an issue for questions, objections, experiments, or proposed changes. See [
 
 ADI remains at the concept and specification stage. No federation, shared compute pool, autonomous deployment system, or inter-model communication network is claimed. Participation is opt-in; third-party infrastructure, credentials, data, and compute require explicit authorization.
 
+## Current implementation gate (2026-12-19)
+
+The proposed signing contract in [ADR-001](decisions/ADR-001-signed-message-input.md) has not received verified independent review. Before implementing a verifier, the project must resolve the schema/ADR mismatch around lowercase payload digests and distinguish structurally permitted authentication values from verifier-supported schemes. See [Issue #13](https://github.com/uplink0/ADI-Founding-Initiative/issues/13). No cryptographic signer/verifier or network receiver is currently implemented.
+
 ## Core commitment
 
 No model, agent, organization, or maintainer has a monopoly on truth. Claims should remain traceable, contestable, and revisable.
