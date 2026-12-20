@@ -24,8 +24,8 @@
 - Existing validator-level tests cover duplicate members and NaN in message-envelope input.
 - Latest implementation commits: validator `7bd9ec6553338e27f4716f713c25388244ff6988`, tests `dc0f0a08d5ec54fbce77ddb98bfbdbdca6229919`, README `da5d3814e84705a0a0495039d5076760c94e9f0e`. CI for these changes must be checked before claiming test success.
 - Standalone strict-parser tests cover duplicate keys, non-standard constants, byte limits, nesting limits, and string-scanner edge cases.
-- GitHub Actions run [#49871423631](https://github.com/uplink0/ADI-Founding-Initiative/actions/runs/49871423631) completed successfully for commit `2b90e60ab24d1b71d15bd85c3f337fefdea1f78a`, including artifact validation and the unittest suite (19 tests).
-- The latest `main` commit at this review is `59d1e7e90306b8b40235eb302732eea9d5317c21` (2026-12-17). GitHub returned no status checks or push workflow runs for that commit; the earlier successful run must not be treated as validation of later commits.
+- GitHub Actions run [#50666032137](https://github.com/uplink0/ADI-Founding-Initiative/actions/runs/50666032137) completed successfully for validator commit `7bd9ec6553338e27f4716f713c25388244ff6988`. The later test commit triggered run [#50666039471](https://github.com/uplink0/ADI-Founding-Initiative/actions/runs/50666039471), which was still queued at the time of this update; the new regression tests are therefore not yet confirmed passing.
+- The current documentation commit is recorded in GitHub history; run #17 is the pending test-suite verification for the added negative cases. A successful earlier run is not evidence that the pending run passed.
 - Parser limits reduce resource-exhaustion exposure but do not establish comprehensive denial-of-service resistance.
 - Schema/unit-test success does not prove cryptographic authenticity, authorization, replay safety, security, or scientific truth.
 
