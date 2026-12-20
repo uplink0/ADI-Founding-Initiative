@@ -38,7 +38,7 @@ python -m unittest discover -s tests -v
 
 The artifact validator uses the strict JSON loader for both input documents and schemas. The loader rejects duplicate object member names, non-standard numeric constants (NaN and Infinity), non-UTF-8 input, documents larger than 1 MiB, and structural nesting deeper than 64 levels before schema validation. Limits are configurable by callers of `strict_load`; tests cover scanner behavior around brackets and escaped quotes. These are parser resource bounds, not a complete defense against every denial-of-service condition.
 
-Passing schema validation does not establish truth, identity, signature validity, authorization, replay safety, or source quality. The cryptographic security profile remains a proposal; no verifier or network adapter is implemented.
+The message validator applies two additional draft-profile gates: it rejects uppercase hexadecimal in `content_digest` (the JSON Schema still accepts uppercase for structural compatibility), and rejects authentication schemes other than `ed25519_detached`. This is **not** cryptographic verification: the example proof is a placeholder, and no Ed25519 verifier or trusted key directory exists. Passing schema validation does not establish truth, identity, signature validity, authorization, replay safety, or source quality. The cryptographic security profile remains a proposal; no verifier or network adapter is implemented.
 
 ## Participation and status
 
