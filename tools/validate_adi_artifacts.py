@@ -127,6 +127,15 @@ def validate_document(path: Path, kind: str) -> list[str]:
         expires = parse_timestamp(document.get("expires_at"), "expires_at", semantic_errors)
         if issued and expires and expires <= issued:
             semantic_errors.append("expires_at: must be later than issued_at")
+        digest = document.get("content_digest", "")
+        if isinstance(digest, str) and digest != digest.lower():
+            semantic_errors.append("content_digest: hexadecimal digest must use lowercase")
+        authentication = document.get("authentication", {})
+        scheme = authentication.get("scheme") if isinstance(authentication, dict) else None
+        if scheme != "ed25519_detached":
+            semantic_errors.append(
+                f"authentication.scheme: unsupported by the ADI draft verifier profile: {scheme!r}"
+            )
         return semantic_errors
     return validate_evidence_semantics(document)
 
