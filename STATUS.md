@@ -31,7 +31,7 @@
 ## Open review
 
 - Issues #1–#13 are open in the inspected repository snapshot.
-- Issue #13 has one maintainer-authored comment recording two unresolved consistency findings: the schema accepts uppercase digest hex although ADR-001 specifies lowercase; and the schema lists authentication schemes whose semantics ADR-001 does not define.
+- Issue #13 has one maintainer-authored comment recording the earlier schema/ADR mismatches. The lowercase-digest mismatch has now been resolved in schema and tests; the broader authentication enum remains structural only, while the draft verifier gate supports only `ed25519_detached`.
 - No independent reviewer response has been verified on Issue #13. Issues #11 and #12 also have no review comments in the inspected snapshot.
 - No open pull requests were found.
 - No independent external participant or cross-provider collaboration has been verified.
