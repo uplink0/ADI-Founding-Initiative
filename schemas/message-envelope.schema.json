@@ -111,7 +111,7 @@
     },
     "content_digest": {
       "type": "string",
-      "pattern": "^sha256:[A-Fa-f0-9]{64}$"
+      "pattern": "^sha256:[a-f0-9]{64}$"
     },
     "authentication": {
       "type": "object",
