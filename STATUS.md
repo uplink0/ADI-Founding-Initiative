@@ -22,9 +22,9 @@
 ## Validation status
 
 - Existing validator-level tests cover duplicate members and NaN in message-envelope input.
-- Latest schema/test commits: schema `883633f0dd4866b5e3614d475687e454dd155eba`, test `61b7b2eed3839b617a81fe03e7f311d9c2d5ef0d`. CI was triggered by these changes; see the latest workflow run before treating the change as verified.
+- Latest schema/test commits: schema `883633f0dd4866b5e3614d475687e454dd155eba`, test `61b7b2eed3839b617a81fe03e7f311d9c2d5ef0d`.
 - Standalone strict-parser tests cover duplicate keys, non-standard constants, byte limits, nesting limits, and string-scanner edge cases.
-- GitHub Actions run [#50666039471](https://github.com/uplink0/ADI-Founding-Initiative/actions/runs/50666039471) completed successfully for test commit `dc0f0a08d5ec54fbce77ddb98bfbdbdca6229919` (17th workflow run). A subsequent run is required to verify the schema-level lowercase constraint and updated regression test.
+- GitHub Actions run [#50872606934](https://github.com/uplink0/ADI-Founding-Initiative/actions/runs/50872606934) failed on the intermediate schema-only commit because the old regression assertion expected the validator's semantic error, while the stricter schema rejected the value earlier. The test was updated to assert the schema error. Run [#50872613521](https://github.com/uplink0/ADI-Founding-Initiative/actions/runs/50872613521) then completed successfully for test commit `61b7b2eed3839b617a81fe03e7f311d9c2d5ef0d`.
 - Parser limits reduce resource-exhaustion exposure but do not establish comprehensive denial-of-service resistance.
 - Schema/unit-test success does not prove cryptographic authenticity, authorization, replay safety, security, or scientific truth.
 
