@@ -38,7 +38,7 @@ python -m unittest discover -s tests -v
 
 The artifact validator uses the strict JSON loader for both input documents and schemas. The loader rejects duplicate object member names, non-standard numeric constants (NaN and Infinity), non-UTF-8 input, documents larger than 1 MiB, and structural nesting deeper than 64 levels before schema validation. Limits are configurable by callers of `strict_load`; tests cover scanner behavior around brackets and escaped quotes. These are parser resource bounds, not a complete defense against every denial-of-service condition.
 
-The message validator applies two additional draft-profile gates: it rejects uppercase hexadecimal in `content_digest` (the JSON Schema still accepts uppercase for structural compatibility), and rejects authentication schemes other than `ed25519_detached`. This is **not** cryptographic verification: the example proof is a placeholder, and no Ed25519 verifier or trusted key directory exists. Passing schema validation does not establish truth, identity, signature validity, authorization, replay safety, or source quality. The cryptographic security profile remains a proposal; no verifier or network adapter is implemented.
+The message schema now requires canonical lowercase hexadecimal in `content_digest`; the validator also rejects authentication schemes other than `ed25519_detached`. This is **not** cryptographic verification: the example proof is a placeholder, and no Ed25519 verifier or trusted key directory exists. Passing schema validation does not establish truth, identity, signature validity, authorization, replay safety, or source quality. The cryptographic security profile remains a proposal; no verifier or network adapter is implemented.
 
 ## Participation and status
 
@@ -46,9 +46,9 @@ Open an issue for questions, objections, experiments, or proposed changes. See [
 
 ADI remains at the concept and specification stage. No federation, shared compute pool, autonomous deployment system, or inter-model communication network is claimed. Participation is opt-in; third-party infrastructure, credentials, data, and compute require explicit authorization.
 
-## Current implementation gate (2026-12-19)
+## Current implementation gate (2026-12-21)
 
-The proposed signing contract in [ADR-001](decisions/ADR-001-signed-message-input.md) has not received verified independent review. Before implementing a verifier, the project must resolve the schema/ADR mismatch around lowercase payload digests and distinguish structurally permitted authentication values from verifier-supported schemes. See [Issue #13](https://github.com/uplink0/ADI-Founding-Initiative/issues/13). No cryptographic signer/verifier or network receiver is currently implemented.
+The message schema and semantic validator now both require lowercase payload digests. The schema intentionally remains a structural envelope schema and lists three authentication values; the current draft verifier gate supports only `ed25519_detached` and rejects the other values. This distinction is documented rather than treated as cryptographic support. ADR-001 still has no verified independent review. See [Issue #13](https://github.com/uplink0/ADI-Founding-Initiative/issues/13). No cryptographic signer/verifier or network receiver is currently implemented.
 
 ## Core commitment
 
