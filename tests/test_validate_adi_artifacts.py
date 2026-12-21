@@ -41,14 +41,14 @@ class ADIArtifactValidationTests(unittest.TestCase):
             errors = validate_document(path, "message")
         self.assertTrue(any("non-standard JSON numeric constant" in error for error in errors))
 
-    def test_message_rejects_uppercase_digest_even_if_schema_accepts_it(self):
+    def test_schema_rejects_uppercase_digest(self):
         message = json.loads((ROOT / "examples/message-envelope.example.json").read_text(encoding="utf-8"))
         message["content_digest"] = "sha256:" + ("A" * 64)
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "message-envelope.example.json"
             path.write_text(json.dumps(message), encoding="utf-8")
             errors = validate_document(path, "message")
-        self.assertTrue(any("digest must use lowercase" in error for error in errors))
+        self.assertTrue(any("content_digest" in error and "does not match" in error for error in errors))
 
     def test_message_rejects_authentication_scheme_without_profile(self):
         message = json.loads((ROOT / "examples/message-envelope.example.json").read_text(encoding="utf-8"))
