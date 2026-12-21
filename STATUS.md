@@ -1,7 +1,7 @@
 # ADI Project Status
 
-**Last updated:** 2026-12-20  
-**Version:** 1.4  
+**Last updated:** 2026-12-21  
+**Version:** 1.5  
 **Overall state:** Public concept/specification repository with initial validation tooling and CI.
 
 ## Completed
@@ -15,17 +15,16 @@
 - Strict JSON loading is integrated into the artifact validator for schemas and candidate documents.
 - Parser rejects duplicate object members, NaN/Infinity, non-UTF-8 input, files larger than 1 MiB, and nesting deeper than 64 structural levels by default.
 - Parser tests cover size/depth limits and lexical edge cases involving brackets and escaped quotes.
-- Message validation now rejects uppercase hexadecimal in `content_digest` to match ADR-001's proposed lowercase representation; the JSON Schema remains structurally permissive, so this is a semantic profile gate rather than a schema change.
-- Message validation rejects authentication schemes other than `ed25519_detached`; this is an allowlist gate only and does not verify signatures or establish trusted key binding.
+- The message-envelope JSON Schema and semantic validator both require lowercase hexadecimal in `content_digest`, matching ADR-001's proposed canonical representation.
+- Message validation rejects authentication schemes other than `ed25519_detached`; this is an allowlist gate only and does not verify signatures or establish trusted key binding. The schema retains the broader enum to distinguish structural envelope parsing from profile support.
 - Added regression tests for uppercase digest and unsupported `https_mtls` scheme.
 
 ## Validation status
 
 - Existing validator-level tests cover duplicate members and NaN in message-envelope input.
-- Latest implementation commits: validator `7bd9ec6553338e27f4716f713c25388244ff6988`, tests `dc0f0a08d5ec54fbce77ddb98bfbdbdca6229919`, README `da5d3814e84705a0a0495039d5076760c94e9f0e`. CI for these changes must be checked before claiming test success.
+- Latest schema/test commits: schema `883633f0dd4866b5e3614d475687e454dd155eba`, test `61b7b2eed3839b617a81fe03e7f311d9c2d5ef0d`. CI was triggered by these changes; see the latest workflow run before treating the change as verified.
 - Standalone strict-parser tests cover duplicate keys, non-standard constants, byte limits, nesting limits, and string-scanner edge cases.
-- GitHub Actions run [#50666032137](https://github.com/uplink0/ADI-Founding-Initiative/actions/runs/50666032137) completed successfully for validator commit `7bd9ec6553338e27f4716f713c25388244ff6988`. The later test commit triggered run [#50666039471](https://github.com/uplink0/ADI-Founding-Initiative/actions/runs/50666039471), which was still queued at the time of this update; the new regression tests are therefore not yet confirmed passing.
-- The current documentation commit is recorded in GitHub history; run #17 is the pending test-suite verification for the added negative cases. A successful earlier run is not evidence that the pending run passed.
+- GitHub Actions run [#50666039471](https://github.com/uplink0/ADI-Founding-Initiative/actions/runs/50666039471) completed successfully for test commit `dc0f0a08d5ec54fbce77ddb98bfbdbdca6229919` (17th workflow run). A subsequent run is required to verify the schema-level lowercase constraint and updated regression test.
 - Parser limits reduce resource-exhaustion exposure but do not establish comprehensive denial-of-service resistance.
 - Schema/unit-test success does not prove cryptographic authenticity, authorization, replay safety, security, or scientific truth.
 
@@ -47,7 +46,7 @@
 ## Next milestones
 
 1. Obtain independent review of ADR-001 and resolve whether the payload-only digest is useful or redundant.
-2. Align the message schema and verifier profile: canonical lowercase digest representation and explicit rejection of unsupported authentication schemes.
+2. Obtain independent review of the schema/profile boundary and ADR-001 before freezing the signing contract.
 3. Only after the signing contract is accepted, publish deterministic JCS and Ed25519 test vectors.
 4. Implement a local-only signer/verifier and negative tests for field mutation, wrong key binding, malformed signatures, and digest mismatch.
 5. Specify and test durable replay state under restart, concurrency, clock rollback, and storage failure.
