@@ -31,7 +31,7 @@ def _check_nesting_depth(source: str, max_depth: int) -> None:
         if in_string:
             if escaped:
                 escaped = False
-            elif char == "\\\\":
+            elif char == "\\":
                 escaped = True
             elif char == '"':
                 in_string = False
