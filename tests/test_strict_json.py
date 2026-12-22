@@ -51,6 +51,11 @@ class StrictJSONTests(unittest.TestCase):
         self.assertEqual(self.load_text('{"text":"escaped \\" [ brace"}'),
                          {"text":'escaped " [ brace'})
 
+    def test_brackets_after_escaped_quote_remain_inside_string(self):
+        value = '{"text":"escaped \\" ' + ("[" * 65) + '"}'
+        expected = {"text": 'escaped " ' + ("[" * 65)}
+        self.assertEqual(self.load_text(value), expected)
+
 
 if __name__ == "__main__":
     unittest.main()
