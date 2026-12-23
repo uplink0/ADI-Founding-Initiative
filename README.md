@@ -38,7 +38,7 @@ python -m unittest discover -s tests -v
 
 The artifact validator uses the strict JSON loader for both input documents and schemas. The loader rejects duplicate object member names, non-standard numeric constants (NaN and Infinity), non-UTF-8 input, documents larger than 1 MiB, and structural nesting deeper than 64 levels before schema validation. The depth scanner treats escaped backslashes correctly, so an escaped quote cannot prematurely end string scanning and cause brackets inside a JSON string to be counted as structure. Limits are configurable by callers of `strict_load`; tests include a regression with more than 64 opening brackets after an escaped quote. These are parser resource bounds, not a complete defense against every denial-of-service condition.
 
-The message schema now requires canonical lowercase hexadecimal in `content_digest`; the validator also rejects authentication schemes other than `ed25519_detached`. This is **not** cryptographic verification: the example proof is a placeholder, and no Ed25519 verifier or trusted key directory exists. Passing schema validation does not establish truth, identity, signature validity, authorization, replay safety, or source quality. The cryptographic security profile remains a proposal; no verifier or network adapter is implemented.
+The message schema requires canonical lowercase hexadecimal in `content_digest`; the validator also rejects authentication schemes other than `ed25519_detached`. This is **not** cryptographic verification: the example proof is a placeholder, and no Ed25519 verifier or trusted key directory exists. Passing schema validation does not establish truth, identity, signature validity, authorization, replay safety, or source quality. The cryptographic security profile remains a proposal; no verifier or network adapter is implemented.
 
 ## Participation and status
 
@@ -46,9 +46,11 @@ Open an issue for questions, objections, experiments, or proposed changes. See [
 
 ADI remains at the concept and specification stage. No federation, shared compute pool, autonomous deployment system, or inter-model communication network is claimed. Participation is opt-in; third-party infrastructure, credentials, data, and compute require explicit authorization.
 
-## Current implementation gate (2026-12-22)
+## Current implementation gate (2026-12-23)
 
-A review of the strict JSON depth scanner found that it compared an input character against a two-backslash string rather than one backslash. This could end string scanning at an escaped quote and incorrectly count subsequent brackets inside the string as structural nesting. The scanner comparison is corrected and a regression test now places 65 opening brackets after an escaped quote; the valid JSON string must remain accepted at the default depth limit. The message schema and semantic validator still require lowercase payload digests, and the draft verifier gate supports only `ed25519_detached`. ADR-001 still has no verified independent review. See [Issue #13](https://github.com/uplink0/ADI-Founding-Initiative/issues/13). No cryptographic signer/verifier or network receiver is currently implemented.
+The strict JSON depth scanner's escaped-backslash comparison has been corrected. A regression test places 65 opening brackets after an escaped quote; because the brackets are inside a JSON string, the valid document remains accepted under the default structural depth limit. GitHub Actions run [#51139197261](https://github.com/uplink0/ADI-Founding-Initiative/actions/runs/51139197261) completed successfully for test commit `a1bfbb730989c4b810b7b148f912005fbeda92b3`. This result applies to that tested commit, not automatically to later documentation commits.
+
+The message schema and semantic validator require lowercase payload digests, and the draft verifier gate supports only `ed25519_detached`. This is an allowlist restriction, not a signature check. ADR-001 still has no verified independent review. See [Issue #13](https://github.com/uplink0/ADI-Founding-Initiative/issues/13). No cryptographic signer/verifier, trusted key directory, replay store, or network receiver is currently implemented.
 
 ## Core commitment
 
