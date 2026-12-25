@@ -1,7 +1,7 @@
 # ADI Project Status
 
-**Last updated:** 2026-12-24  
-**Version:** 1.8 (proposed on test branch)  
+**Last updated:** 2026-12-25  
+**Version:** 1.9 (proposed on test branch)  
 **Overall state:** Public concept/specification repository with initial validation tooling and CI.
 
 ## Completed
@@ -15,24 +15,26 @@
 - Strict JSON loading is integrated into the artifact validator for schemas and candidate documents.
 - Parser rejects duplicate object members, NaN/Infinity, non-UTF-8 input, files larger than 1 MiB, and nesting deeper than 64 structural levels by default.
 - Fixed the depth scanner's escaped-backslash comparison; escaped quotes do not terminate string scanning prematurely.
-- Regression tests cover brackets after escaped quotes, invalid UTF-8, exact byte/depth limits, depth overflow, and non-positive caller-supplied limits. The new boundary-test suite is proposed on branch `test/strict-json-boundary-regressions`; CI must pass before merge.
-- The message-envelope JSON Schema requires lowercase hexadecimal in `content_digest`, matching ADR-001's proposed canonical representation.
-- Message validation rejects authentication schemes other than `ed25519_detached`; this is an allowlist gate only and does not verify signatures or establish trusted key binding. The schema retains the broader enum to distinguish structural envelope parsing from profile support.
-- Regression tests exist for uppercase digest and unsupported `https_mtls` scheme.
+- Existing regression tests cover brackets after escaped quotes, duplicate members, non-standard numeric constants, and parser limits.
+- PR #14 proposes six additional boundary scenarios: invalid UTF-8, exact byte/depth limits, depth overflow, and non-positive caller-supplied limits. The invalid-UTF-8 fixture was corrected in commit 06ff01e171f7da2fe19e459e95b9041613128bcf to contain an actual 0xFF byte rather than the literal characters "\\xFF".
+- The message-envelope JSON Schema requires lowercase hexadecimal in content_digest, matching ADR-001's proposed canonical representation.
+- Message validation rejects authentication schemes other than ed25519_detached; this is an allowlist gate only and does not verify signatures or establish trusted key binding. The schema retains the broader enum to distinguish structural envelope parsing from profile support.
+- Regression tests exist for uppercase digest and unsupported https_mtls scheme.
 
 ## Validation status
 
-- Previous parser fix and escaped-quote regression: GitHub Actions run [#51139197261](https://github.com/uplink0/ADI-Founding-Initiative/actions/runs/51139197261) completed successfully for test commit `a1bfbb730989c4b810b7b148f912005fbeda92b3`.
-- This prior run does not cover the new boundary-test branch. Do not treat the new tests as passing until the branch workflow completes successfully.
+- Previous parser fix and escaped-quote regression: GitHub Actions run [#51139197261](https://github.com/uplink0/ADI-Founding-Initiative/actions/runs/51139197261) completed successfully for test commit a1bfbb730989c4b810b7b148f912005fbeda92b3.
+- PR #14 workflow run [#51647822059](https://github.com/uplink0/ADI-Founding-Initiative/actions/runs/51647822059) failed on 2026-12-24 in test_invalid_utf8_is_rejected. The fixture encoded a literal backslash-x sequence, causing JSONDecodeError before UTF-8 validation. The test was corrected on the PR branch in commit 06ff01e171f7da2fe19e459e95b9041613128bcf.
+- No workflow run has yet been returned for the corrected PR head. CI for the correction is pending; do not treat the new boundary suite as passing until a successful run is visible.
 - Parser limits reduce resource-exhaustion exposure but do not establish comprehensive denial-of-service resistance.
 - Schema/unit-test success does not prove cryptographic authenticity, authorization, replay safety, security, or scientific truth.
 
 ## Open review
 
-- Issues #1–#13 were open in the inspected repository snapshot.
+- Issues #1–#13 remain open in the inspected snapshot.
 - Issue #13 has one maintainer-authored comment recording earlier schema/ADR mismatches. No independent reviewer response has been verified.
-- Issues #11 and #12 also have no review comments in the inspected snapshot.
-- No open pull requests were found in the initial audit for this run.
+- Issues #11 and #12 have no review submissions in the inspected snapshot.
+- PR #14 is open: [test: cover strict JSON parser boundaries](https://github.com/uplink0/ADI-Founding-Initiative/pull/14). No submitted PR review or inline review thread was found at the time of inspection.
 - No independent external participant or cross-provider collaboration has been verified.
 
 ## Not achieved
