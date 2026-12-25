@@ -14,7 +14,8 @@ class StrictJSONBoundaryTests(unittest.TestCase):
         return path
 
     def test_invalid_utf8_is_rejected(self):
-        path = self.make_path(b'{"value":"\\xff"}')
+        raw = b'{"value":"' + bytes([0xFF]) + b'"}'
+        path = self.make_path(raw)
         with self.assertRaisesRegex(ValueError, "must be UTF-8"):
             strict_load(path)
 
